@@ -13,7 +13,7 @@ export default [
     languageOptions: {
       parser: tsParser,
       parserOptions: {
-        ecmaVersion: 2021,
+        ecmaVersion: 2019,
         sourceType: 'module',
         project: './tsconfig.json',
         tsconfigRootDir: import.meta.dirname,

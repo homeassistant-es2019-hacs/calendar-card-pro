@@ -7,7 +7,9 @@
     "dev": "rollup -c --watch",
     "build": "cross-env NODE_ENV=prod rollup -c",
     "lint": "eslint 'src/**/*.ts' --fix --format stylish",
-    "format": "prettier --write 'src/**/*.ts'"
+    "format": "prettier --write 'src/**/*.ts'",
+    "transpile-dist": "./node_modules/.bin/babel dist --extensions \".js\" --out-dir dist --presets @babel/preset-env --no-babelrc && node scripts/replace-bigint.cjs",
+    "verify:es2019": "npx es-check --module es2019 \"dist/**/*.js\" \"dist/*.js\""
   },
   "repository": {
     "type": "git",
@@ -29,6 +31,9 @@
   },
   "homepage": "https://github.com/alexpfau/calendar-card-pro-dev#readme",
   "devDependencies": {
+    "@babel/cli": "^7.28.3",
+    "@babel/core": "^7.28.5",
+    "@babel/preset-env": "^7.28.5",
     "@eslint/eslintrc": "^3.3.0",
     "@rollup/plugin-commonjs": "^28.0.3",
     "@rollup/plugin-json": "^6.1.0",
@@ -40,6 +45,7 @@
     "@typescript-eslint/eslint-plugin": "^8.25.0",
     "@typescript-eslint/parser": "^8.25.0",
     "cross-env": "^7.0.3",
+    "es-check": "^7.0.0",
     "esbuild": "^0.25.2",
     "eslint": "^9.21.0",
     "eslint-config-prettier": "^10.0.2",
